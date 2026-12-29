@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Deogratias Mashinagwi Shidende — software engineering and manufacturing data systems portfolio. Smart Manufacturing Data Platform case study.">
+  <title>Deogratias Shidende | Software &amp; Data Systems</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script src="assets/fixture.js" defer></script>
+  <script src="assets/preview.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top">
+  <a class="brand" href="#main"><span class="monogram" aria-hidden="true">DS</span><span>Deogratias Shidende<small>Software engineering · Data systems</small></span></a>
+  <nav aria-label="Primary navigation"><a href="#project">Project</a><a href="#verification">Evidence</a><a href="#about">About</a></nav>
+</header>
+<main id="main">
+<section class="hero wrap" id="project">
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="dot"></span> Featured engineering project</p>
+    <h1>Smart Manufacturing<br>Data Platform</h1>
+    <p class="lead">Reliable equipment and product data from simulated production stations to actionable quality monitoring.</p>
+    <p class="body">A reproducible, end-to-end software project that connects an MQTT data pipeline, a transactional REST API, PostgreSQL analytics and Grafana. Designed to demonstrate industrial data integration and software quality assurance.</p>
+    <div class="actions"><a class="button primary" href="https://github.com/tracedbygrace/smart-manufacturing-data-platform">Explore source code <span aria-hidden="true">↗</span></a><a class="button secondary" href="#preview">Try data preview <span aria-hidden="true">↓</span></a></div>
+    <p class="note">Independent portfolio demonstrator. All manufacturing data is synthetic.</p>
+  </div>
+  <div class="hero-data" aria-label="Verified reference fixture">
+    <div class="board-top"><span>REFERENCE BATCH <strong>905004</strong></span><span class="live-label"><span class="dot"></span> CI verified</span></div>
+    <div class="board-sub">Manufacturing quality overview</div>
+    <div class="kpi-grid">
+      <div class="kpi"><span>Completed devices</span><strong>20</strong><small>60 station events</small></div>
+      <div class="kpi"><span>First-pass yield</span><strong>65<span>%</span></strong><small>13 eligible devices passed</small></div>
+      <div class="kpi"><span>Failed initial QC</span><strong>7</strong><small>35% of completions</small></div>
+      <div class="kpi"><span>Mean station cycle</span><strong>17.97<span>s</span></strong><small>Recorded event duration</small></div>
+    </div>
+    <div class="quality-title"><span>First QC outcome</span><span>20 devices</span></div>
+    <div class="qualitybar" role="img" aria-label="13 passed, 7 failed"><div style="width:65%"></div><div style="width:35%"></div></div>
+    <div class="legend"><span><i class="swatch pass"></i>13 passed</span><span><i class="swatch fail"></i>7 failed</span></div>
+    <p class="board-note">Reference fixture verified by live SQL and Grafana queries in CI run #3. This is a data summary, not a Grafana screenshot.</p>
+  </div>
+</section>
+<section class="metrics-strip" aria-label="Verification summary"><div class="wrap metrics-inner"><div><strong>12/12</strong><span>Acceptance stages</span></div><div><strong>31/31</strong><span>Python regression tests</span></div><div><strong>14</strong><span>Grafana panel queries</span></div><div><strong>100% → 16.67%</strong><span>Alert exercise failure rate</span></div></div></section>
+<section class="wrap section" id="architecture">
+  <div class="section-title"><p class="eyebrow">System design</p><h2>One integrated data pipeline.</h2><p>Each component has a defined responsibility, from event generation to read-only reporting.</p></div>
+  <ol class="pipeline">
+    <li><span class="stage-num">01</span><h3>Python</h3><p>Simulates station events and device traces.</p></li>
+    <li><span class="stage-num">02</span><h3>MQTT</h3><p>Mosquitto transports event messages.</p></li>
+    <li><span class="stage-num">03</span><h3>Node-RED</h3><p>Validates topic routing and forwards JSON.</p></li>
+    <li><span class="stage-num">04</span><h3>FastAPI</h3><p>Validates event contracts and ingestion.</p></li>
+    <li><span class="stage-num">05</span><h3>PostgreSQL</h3><p>Persists immutable identities and analytics.</p></li>
+    <li><span class="stage-num">06</span><h3>Grafana</h3><p>Queries reporting views and evaluates alerts.</p></li>
+  </ol>
+  <div class="infra"><span>Docker Compose — reproducible environment</span><span>GitHub Actions — quality and delivery gate</span></div>
+  <a class="textlink" href="https://github.com/tracedbygrace/smart-manufacturing-data-platform/blob/main/docs/architecture.md">Read technical architecture ↗</a>
+</section>
+<section class="preview-band" id="preview">
+  <div class="wrap section preview-layout">
+    <div class="section-title"><p class="eyebrow">Interactive data preview</p><h2>Explore the synthetic fixture.</h2><p>Filter station events and inspect cycle time and outcomes. This browser-side example uses the simulator's deterministic 20-device fixture (seed 42, defect probability 0.08). It is not live telemetry.</p><div class="callout"><strong>Why it matters</strong><p>A device can fail at more than one station. Counting failed events is different from counting failed devices.</p></div></div>
+    <div class="preview-card">
+      <div class="filters"><label for="station">Station<select id="station"><option value="all">All stations</option><option value="ST-01">Assembly</option><option value="ST-02">Functional testing</option><option value="ST-03">Quality control</option></select></label><label for="result">Event outcome<select id="result"><option value="all">All outcomes</option><option value="PASS">Pass</option><option value="FAIL">Fail</option></select></label></div>
+      <div class="preview-kpis" aria-live="polite"><div><span>Events</span><strong id="event-count">60</strong></div><div><span>Failed events</span><strong id="failed-count">—</strong></div><div><span>Mean cycle time</span><strong id="mean-cycle">17.97 s</strong></div></div>
+      <div class="chart-head"><h3>Average cycle time by station</h3><small>Seconds (0–25)</small></div>
+      <div id="chart" class="chart" role="group" aria-label="Average cycle time by station"></div>
+      <div class="table-wrap" tabindex="0" aria-label="Filtered manufacturing events"><table><caption id="table-caption">First 12 of 60 station events</caption><thead><tr><th scope="col">Device</th><th scope="col">Station</th><th scope="col">Outcome</th><th scope="col">Cycle (s)</th></tr></thead><tbody id="events"></tbody></table></div>
+      <noscript><p>Enable JavaScript to filter the fixture. The verified aggregate metrics remain visible above.</p></noscript>
+    </div>
+  </div>
+</section>
+<section class="wrap section" id="verification">
+  <div class="section-title"><p class="eyebrow">Engineering evidence</p><h2>Tested, not just demonstrated.</h2><p>Runtime checks verify actual service interactions as well as component functionality.</p></div>
+  <div class="evidence-grid">
+    <article><span class="evidence-type">Data integrity</span><h3>Transactional idempotency</h3><p>Eight concurrent identical requests produced one insert and seven duplicate outcomes. Conflicting events were rejected.</p></article>
+    <article><span class="evidence-type">Operational monitoring</span><h3>Real alert lifecycle</h3><p>Five failed devices drove the quality alert to firing. With 25 passing devices added, it returned to healthy inactive.</p></article>
+    <article><span class="evidence-type">Quality assurance</span><h3>Continuous delivery</h3><p>12 acceptance stages passed in an isolated CI stack. A successful main-branch run delivered the verified source and API image.</p></article>
+  </div>
+  <div class="evidence-links"><a class="button primary" href="https://github.com/tracedbygrace/smart-manufacturing-data-platform/actions/runs/52636591352">Verified CI run ↗</a><a class="button secondary" href="https://github.com/tracedbygrace/smart-manufacturing-data-platform/blob/main/docs/evidence/ci-run-52636591352-acceptance.json">Acceptance report ↗</a><a class="button secondary" href="https://github.com/tracedbygrace/smart-manufacturing-data-platform/blob/main/docs/case-study.md">Technical case study ↗</a></div>
+  <p class="note">Verified baseline: 5019a350 · 29 December 2026 UTC. This is a synthetic portfolio demonstrator; production security, durable delivery, performance and real-factory validation remain outside the scope.</p>
+</section>
+<section class="about-band" id="about"><div class="wrap section about-layout"><div><p class="eyebrow">About</p><h2>Deogratias Mashinagwi Shidende</h2></div><div><p>Software developer and researcher with experience in software development, data analysis, research software, and software testing. This project extends that experience into manufacturing data systems, integrating practical engineering with reproducible quality assurance.</p><a class="textlink" href="https://github.com/tracedbygrace">GitHub profile ↗</a></div></div></section>
+</main>
+<footer class="wrap footer"><span>Deogratias Shidende · Professional portfolio</span><a href="#main">Back to top ↑</a></footer>
+</body>
+</html>
